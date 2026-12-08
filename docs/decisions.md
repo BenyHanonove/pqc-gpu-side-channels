@@ -137,6 +137,13 @@ Full reasoning: [the design spec](../../docs/specs/2026-12-08-research-direction
 - **Schedule:** [PLAN.md](../../PLAN.md) is now the current schedule. Task dates in `tasks/tasks.csv` were
   re-dated to match, S1.6/S1.7 became V1 (the video), and S2.9 (Rust note) and S3.7 (Cortex-M baseline) were added.
 
+### MSc status and course choice (addendum, 8 Dec 2026)
+
+- **MSc status:** I am near the end (2–3 courses plus the thesis left). The remaining course slots stay open
+  for whatever an advisor asks me to take to close gaps, and the first advisor email says so.
+- **Default course choice** (if the advisor has no preference): courses in cryptography, hardware security
+  or GPU/parallel computing.
+
 ## 9. Open items
 
 - [x] Start S1.1 (Shamir and Tassa et al.), due 21 Oct: Shamir read 2026-10-18 17:11, Tassa et al. read over two days, finished 2026-10-21 14:59
