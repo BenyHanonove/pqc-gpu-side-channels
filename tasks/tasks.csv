@@ -3,7 +3,7 @@ S1.1,1,Shamir and Tassa et al. + summaries,2026-10-21,2026-10-18T17:08+03:00,202
 S1.2,1,Regev + summary,2026-10-24,2026-10-21T15:08+03:00,2026-10-22T17:03+03:00,4,Regev read 2026-10-21 15:08 to 2026-10-22 17:03 (about 26 h); summary in stage-1-mlkem/summaries/
 S1.3,1,Kyber and the FO transform + summaries,2026-12-21,2026-10-22T17:07+03:00,,,
 S1.4,1,FIPS 203 + summary,2026-12-28,,,,
-S1.5,1,Explainer (3-4 pages),2027-01-04,,,,
+S1.5,1,Explainer (3-4 pages),2027-01-11,,,,
 V1,1,Video (~10 min) with NTT prototype demo,2027-01-11,,,,
 S2.1,2,"Reference code builds, tests pass, function map",2027-01-18,,,,
 S2.2,2,NTT theory and a hand-computed 8-point example,2027-01-11,,,,

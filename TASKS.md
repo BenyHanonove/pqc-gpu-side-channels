@@ -14,7 +14,7 @@
 | S1.2 | Regev + summary<br><sub>Regev read 2026-10-21 15:08 to 2026-10-22 17:03 (about 26 h); summary in stage-1-mlkem/summaries/</sub> | 24 Oct | 21 Oct 15:08 | 22 Oct 17:03 | 1d 1h | 4 | ✅ Done |
 | S1.3 | Kyber and the FO transform + summaries | 21 Dec | 22 Oct 17:07 |  |  |  | ⏳ In progress |
 | S1.4 | FIPS 203 + summary | 28 Dec |  |  |  |  | ⬜ Not started |
-| S1.5 | Explainer (3-4 pages) | 04 Jan |  |  |  |  | ⬜ Not started |
+| S1.5 | Explainer (3-4 pages) | 11 Jan |  |  |  |  | ⬜ Not started |
 | V1 | Video (~10 min) with NTT prototype demo | 11 Jan |  |  |  |  | ⬜ Not started |
 
 ## [Stage 2 · The NTT on a GPU](stage-2-ntt-gpu/)
