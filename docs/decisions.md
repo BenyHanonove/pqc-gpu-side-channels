@@ -1,6 +1,6 @@
 # Project Context and Decisions
 
-[← back to overview](../README.md) · *Last updated: 17 Oct 2026*
+[← back to overview](../README.md) · *Last updated: 8 Dec 2026*
 
 This file records what was decided in planning and **why**, so work can resume from here without
 re-deriving it. Read it first when starting a new working session.
@@ -40,7 +40,7 @@ ML-KEM on SIMT Accelerators*
 | Platform | **GPUs (SIMT accelerators)**, NVIDIA as the main case study | Clear literature gap (section 3); strong industry relevance as PQC moves to batched server workloads |
 | Cross-vendor | Frame the model for SIMT in general (warp ↔ wavefront ↔ sub-group; NVML ↔ AMD SMI ↔ Level Zero) | More general result; one deep case study is worth more than several shallow ones. Full cross-vendor comparison is PhD scope |
 | Method | **Simulation first, no lab hardware** | No access to oscilloscopes or ChipWhisperer. Real-GPU measurement (cloud) comes later |
-| Fallback direction | Leakage-aware NTT optimisation on Cortex-M, in simulation (Rainbow/ELMO, SCALib) | Lower risk, always yields a publishable result. Not the main plan |
+| Fallback direction, and now also the baseline | Leakage-aware NTT optimisation on Cortex-M, in simulation (Rainbow/ELMO, SCALib) | Lower risk, always yields a publishable result. Not the main plan, but since 8 Dec 2026 Cortex-M is also the known baseline that calibrates the method (section 8) |
 
 **Policy context (re-verify at primary sources before citing):** FIPS 203/204/205 final on
 13 Aug 2024. CNSA 2.0 requires ML-KEM-1024 and ML-DSA-87, with category deadlines between 2030 and
@@ -76,7 +76,10 @@ queries; details from abstracts and excerpts.
 
 Three stages with a **strict separation**: each stage has its own reading list and nothing overlaps.
 
-| Stage | Content | Dates |
+*Current schedule: the dates below are the original plan. The 13-week schedule in
+[PLAN.md](../../PLAN.md) replaces them (section 8), and `tasks/tasks.csv` follows it.*
+
+| Stage | Content | Original dates |
 |---|---|---|
 | [1 · The theory](../stage-1-mlkem/) | Reading and writing only: no code, no NTT, no side channels | 18 Oct – 7 Nov 2026 |
 | [2 · The NTT on a GPU](../stage-2-ntt-gpu/) | All implementation: reference code walkthrough, NTT theory, C and CUDA NTT, Accel-Sim, optimisation variants | 8 – 28 Nov 2026 |
@@ -111,7 +114,30 @@ constant-time equality check compiled with a conditional branch at `gcc -O0`, br
 and was rewritten by `clang -O2` into a plain compare. **Constant-time properties are not preserved
 by the language; they depend on the compiler and flags**, the same root cause as KyberSlash.
 
-## 8. Open items
+## 8. Direction A (8 Dec 2026)
+
+Full reasoning: [the design spec](../../docs/specs/2026-12-08-research-direction-design.md).
+
+- **Decision:** the thesis stays *side-channel leakage of ML-KEM on GPUs*. **ARM Cortex-M is added as the
+  known baseline.** Leakage there is well understood (pqm4 and ChipWhisperer literature), so it calibrates the
+  method, and the thesis shows what changes when the same NTT moves to SIMT hardware. ARM stays a baseline and
+  never becomes a second thesis: two shallow platforms are worse than one deep one.
+- **General research question** (deliberately not narrowed; narrowed with an advisor): *How does the leakage of
+  lattice-PQC arithmetic (NTT, compression, FO comparison) change when it moves from scalar embedded CPUs to SIMT
+  accelerators, and do CPU-era countermeasures (constant-time, masking) survive the move?*
+- **Descriptive reading only.** The readings still open (S1.3 Kyber + FO, S1.4 FIPS 203, plus a short motivation
+  skim) are read to understand what each scheme does and why, well enough to explain it in the video. No
+  reproducing proofs and no implementing from the papers.
+- **Video first.** The NTT prototype in C moves from week 6 to weeks 4-5, and one ~10-minute video (due 11 Jan 2027)
+  becomes the first deliverable. It goes out with applications and advisor emails. The per-stage slides and videos
+  are replaced by one update of the video with results in week 13.
+- **Rust is reading and port level only:** read one real Rust ML-KEM implementation (libcrux or RustCrypto),
+  port Barrett and encode/decode from my own C, and write a one-page comparison. No production Rust.
+- **Cortex-M simulated baseline is a stretch goal:** if phase D slips, it is dropped before the GPU TVLA.
+- **Schedule:** [PLAN.md](../../PLAN.md) is now the current schedule. Task dates in `tasks/tasks.csv` were
+  re-dated to match, S1.6/S1.7 became V1 (the video), and S2.9 (Rust note) and S3.7 (Cortex-M baseline) were added.
+
+## 9. Open items
 
 - [x] Start S1.1 (Shamir and Tassa et al.), due 21 Oct: Shamir read 2026-10-18 17:11, Tassa et al. read over two days, finished 2026-10-21 14:59
 - [x] S1.2 (Regev), due 24 Oct: read 2026-10-21 15:08 to 2026-10-22 17:03 (about 26 h, 4 hands-on hours)
